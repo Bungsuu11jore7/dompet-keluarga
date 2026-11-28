@@ -1,8 +1,8 @@
 # DompetKeluarga — Anggaran Rumah Tangga
 
 [![make.fun](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
-[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/bungsuu11/dompet-keluarga/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
-[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/bungsuu11/dompet-keluarga/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/Bungsuu11jore7/dompet-keluarga/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/Bungsuu11jore7/dompet-keluarga/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
 
 **DompetKeluarga** adalah situs anggaran rumah tangga untuk Keluarga Prasetyo (Bandung) — pemasukan, pengeluaran, anggaran per kategori, laporan, tujuan tabungan, dan kalkulator 50/30/20. Semua angka nyata dan dihitung dari transaksi; semua kontrol benar-benar berfungsi; data tersimpan di peramban sendiri (localStorage), tanpa jaringan.
 
