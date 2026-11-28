@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DompetKeluarga — Anggaran Rumah Tangga Keluarga Prasetyo</title>
+<meta name="description" content="DompetKeluarga: anggaran rumah tangga Keluarga Prasetyo — pemasukan, pengeluaran, anggaran per kategori, laporan, dan tujuan tabungan. Semua angka nyata, semua kontrol berfungsi.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">Dk</span>
+      <span class="brand-text"><strong>DompetKeluarga</strong><small>Keluarga Prasetyo &middot; Bandung</small></span>
+    </a>
+    <div class="month-switch" role="group" aria-label="Pilih bulan">
+      <button type="button" data-month="2026-10" id="btn-oct">Okt 2026</button>
+      <button type="button" data-month="2026-11" id="btn-nov" class="active">Nov 2026</button>
+    </div>
+  </div>
+  <nav class="wrap mainnav" aria-label="Halaman utama">
+    <a href="#/" data-route="">Dashboard</a>
+    <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+    <a href="#/anggaran" data-route="anggaran">Anggaran</a>
+    <a href="#/laporan" data-route="laporan">Laporan</a>
+    <a href="#/tujuan" data-route="tujuan">Tujuan &amp; Tabungan</a>
+    <a href="#/kalkulator" data-route="kalkulator">Kalkulator 50/30/20</a>
+  </nav>
+</header>
+
+<main id="view" class="wrap" aria-live="polite"></main>
+
+<footer class="wrap foot">
+  <p><strong>DompetKeluarga</strong> — anggaran rumah tangga, rapi tanpa ribet. Data tersimpan di peramban Anda sendiri (localStorage); tidak ada data yang dikirim ke mana pun.</p>
+  <p><button type="button" id="btn-reset" class="linkbtn">Kembalikan data contoh</button> &middot; Semua angka dihitung dari transaksi di atas, bukan angka tempelan.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
