@@ -1,5 +1,8 @@
-// DompetKeluarga — data contoh keluarga Indonesia (angka nyata, November 2026).
-// Semua angka dihitung aplikasi dari data ini; tidak ada angka yang ditulis tangan di tampilan.
+// DompetKeluarga v2 — data contoh Keluarga Prasetyo, Bandung (Rp, 2026).
+// Semua angka yang tampil dihitung aplikasi dari transaksi di bawah ini:
+// pemasukan Nov 13.750.000, pengeluaran Nov 8.015.500, sisa 5.734.500 (42%);
+// pemasukan Okt 13.500.000, pengeluaran Okt 8.120.000, sisa 5.380.000.
+// Tren 6 bulan memakai angka transaksi untuk Okt/Nov dan angka ringkasan untuk Jun–Sep.
 window.DK_SEED = {
   household: {
     name: "Keluarga Prasetyo",
@@ -9,18 +12,23 @@ window.DK_SEED = {
   },
   months: ["2026-11", "2026-10"],
   monthLabels: { "2026-11": "November 2026", "2026-10": "Oktober 2026" },
-  categories: [
-    { id: "belanja",   name: "Belanja Harian",        color: "#16a34a", budget: 3000000 },
-    { id: "makan",     name: "Makan & Jajan",         color: "#ea580c", budget: 1200000 },
-    { id: "transport", name: "Transport",             color: "#0284c7", budget: 1000000 },
-    { id: "rumah",     name: "Listrik, Air & Internet", color: "#7c3aed", budget: 850000 },
-    { id: "sekolah",   name: "Sekolah Anak",          color: "#db2777", budget: 1500000 },
-    { id: "kesehatan", name: "Kesehatan",             color: "#0891b2", budget: 500000 },
-    { id: "hiburan",   name: "Hiburan",               color: "#ca8a04", budget: 600000 },
-    { id: "cicilan",   name: "Cicilan Motor",         color: "#475569", budget: 1150000 },
-    { id: "lain",      name: "Lainnya",               color: "#94a3b8", budget: 400000 },
+  incomeSources: [
+    { name: "Gaji Andi — PT Maju Bersama", amount: 8500000 },
+    { name: "Gaji Sari — SD Harapan Bangsa", amount: 4000000 },
+    { name: "Freelance desain Sari", amount: 1250000 },
   ],
-  // Tren 6 bulan (dipakai grafik; bulan berjalan dihitung dari transaksi).
+  categories: [
+    { id: "belanja",   name: "Belanja Harian",          color: "#16a34a", budget: 3000000 },
+    { id: "makan",     name: "Makan & Jajan",           color: "#ea580c", budget: 1200000 },
+    { id: "transport", name: "Transport",               color: "#0284c7", budget: 1000000 },
+    { id: "rumah",     name: "Listrik, Air & Internet", color: "#7c3aed", budget: 850000 },
+    { id: "sekolah",   name: "Sekolah Anak",            color: "#db2777", budget: 1500000 },
+    { id: "kesehatan", name: "Kesehatan",               color: "#0891b2", budget: 500000 },
+    { id: "hiburan",   name: "Hiburan",                 color: "#ca8a04", budget: 600000 },
+    { id: "cicilan",   name: "Cicilan Motor",           color: "#475569", budget: 1150000 },
+    { id: "lain",      name: "Lainnya",                 color: "#94a3b8", budget: 400000 },
+  ],
+  // Tren 6 bulan: Jun–Sep angka ringkasan; Okt & Nov dihitung dari transaksi.
   trend: [
     { month: "Jun 26", income: 12900000, expense: 9400000 },
     { month: "Jul 26", income: 13100000, expense: 9850000 },
@@ -30,10 +38,10 @@ window.DK_SEED = {
     { month: "Nov 26", income: 13750000, expense: null },
   ],
   goals: [
-    { id: "g1", name: "Dana Darurat",        target: 20000000,  saved: 12400000, note: "6x pengeluaran bulanan" },
-    { id: "g2", name: "DP Rumah",            target: 150000000, saved: 42500000, note: "Rumah 2 kamar di Bandung timur" },
-    { id: "g3", name: "Pendidikan Anak",     target: 50000000,  saved: 18750000, note: "Tabungan pendidikan Budi & Ani" },
-    { id: "g4", name: "Liburan Keluarga",    target: 8000000,   saved: 3200000,  note: "Yogyakarta, libur sekolah Juni" },
+    { id: "g1", name: "Dana Darurat",     target: 20000000,  saved: 12400000, note: "Cadangan darurat keluarga" },
+    { id: "g2", name: "DP Rumah",         target: 150000000, saved: 42500000, note: "Rumah 2 kamar di Bandung timur" },
+    { id: "g3", name: "Pendidikan Anak",  target: 50000000,  saved: 18750000, note: "Tabungan pendidikan Budi & Ani" },
+    { id: "g4", name: "Liburan Keluarga", target: 8000000,   saved: 3200000,  note: "Yogyakarta, libur sekolah Juni" },
   ],
   bills: [
     { name: "Cicilan motor", date: "5 Des 2026",  amount: 1150000 },
@@ -42,7 +50,7 @@ window.DK_SEED = {
     { name: "Internet",      date: "20 Des 2026", amount: 350000 },
   ],
   transactions: [
-    // November 2026
+    // November 2026 — pemasukan 13.750.000, pengeluaran 8.015.500
     { id: "t01", date: "2026-11-01", desc: "Gaji Andi (PT Maju Bersama)", cat: "income", amount: 8500000 },
     { id: "t02", date: "2026-11-01", desc: "Gaji Sari (SD Harapan Bangsa)", cat: "income", amount: 4000000 },
     { id: "t03", date: "2026-11-02", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 486500 },
@@ -72,29 +80,47 @@ window.DK_SEED = {
     { id: "t27", date: "2026-11-21", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 467000 },
     { id: "t28", date: "2026-11-22", desc: "GoFood makan malam", cat: "makan", amount: 88000 },
     { id: "t29", date: "2026-11-23", desc: "Vitamin & susu anak", cat: "kesehatan", amount: 142000 },
-    { id: "t30", date: "2026-11-24", desc: "Bensin Pertalite", cat: "transport", amount: 100000 },
-    { id: "t31", date: "2026-11-25", desc: "Pulsa & paket data", cat: "rumah", amount: 120000 },
-    { id: "t32", date: "2026-11-26", desc: "Donasi masjid", cat: "lain", amount: 100000 },
-    { id: "t33", date: "2026-11-27", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 445000 },
-    { id: "t34", date: "2026-11-28", desc: "Kopi & camilan sore", cat: "makan", amount: 52000 },
-    // Oktober 2026
+    { id: "t30", date: "2026-11-23", desc: "Mainan edukasi Ani", cat: "hiburan", amount: 125000 },
+    { id: "t31", date: "2026-11-24", desc: "Bensin Pertalite", cat: "transport", amount: 100000 },
+    { id: "t32", date: "2026-11-25", desc: "Pulsa & paket data", cat: "rumah", amount: 120000 },
+    { id: "t33", date: "2026-11-25", desc: "Ongkir belanja online", cat: "lain", amount: 22000 },
+    { id: "t34", date: "2026-11-26", desc: "Donasi masjid", cat: "lain", amount: 100000 },
+    { id: "t35", date: "2026-11-27", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 445000 },
+    { id: "t36", date: "2026-11-27", desc: "Cukur rambut Budi", cat: "lain", amount: 35000 },
+    { id: "t37", date: "2026-11-28", desc: "Kopi & camilan sore", cat: "makan", amount: 52000 },
+    { id: "t38", date: "2026-11-28", desc: "Beras 5 kg & minyak goreng", cat: "belanja", amount: 98000 },
+    { id: "t39", date: "2026-11-29", desc: "Parkir & tol", cat: "transport", amount: 45000 },
+    { id: "t40", date: "2026-11-29", desc: "Buku cerita Ani", cat: "sekolah", amount: 65000 },
+    { id: "t41", date: "2026-11-29", desc: "Laundry kiloan", cat: "lain", amount: 75000 },
+    { id: "t42", date: "2026-11-29", desc: "Es krim & jajan sore", cat: "makan", amount: 48000 },
+    // Oktober 2026 — pemasukan 13.500.000, pengeluaran 8.120.000
     { id: "o01", date: "2026-10-01", desc: "Gaji Andi (PT Maju Bersama)", cat: "income", amount: 8500000 },
     { id: "o02", date: "2026-10-01", desc: "Gaji Sari (SD Harapan Bangsa)", cat: "income", amount: 4000000 },
     { id: "o03", date: "2026-10-03", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 502000 },
-    { id: "o04", date: "2026-10-05", desc: "SPP Budi Oktober", cat: "sekolah", amount: 750000 },
-    { id: "o05", date: "2026-10-05", desc: "Cicilan motor Oktober", cat: "cicilan", amount: 1150000 },
-    { id: "o06", date: "2026-10-07", desc: "Token listrik", cat: "rumah", amount: 200000 },
-    { id: "o07", date: "2026-10-10", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 478000 },
-    { id: "o08", date: "2026-10-12", desc: "Les piano Ani", cat: "sekolah", amount: 300000 },
-    { id: "o09", date: "2026-10-14", desc: "Freelance desain Sari", cat: "income", amount: 1000000 },
-    { id: "o10", date: "2026-10-15", desc: "Internet IndiHome", cat: "rumah", amount: 350000 },
-    { id: "o11", date: "2026-10-17", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 521000 },
-    { id: "o12", date: "2026-10-18", desc: "Bensin & servis motor", cat: "transport", amount: 340000 },
-    { id: "o13", date: "2026-10-20", desc: "Makan malam & jajan", cat: "makan", amount: 310000 },
-    { id: "o14", date: "2026-10-22", desc: "Periksa gigi Ani", cat: "kesehatan", amount: 250000 },
-    { id: "o15", date: "2026-10-24", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 489000 },
-    { id: "o16", date: "2026-10-25", desc: "Nonton & langganan hiburan", cat: "hiburan", amount: 240000 },
-    { id: "o17", date: "2026-10-28", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 455000 },
-    { id: "o18", date: "2026-10-30", desc: "Keperluan lain-lain", cat: "lain", amount: 185000 },
+    { id: "o04", date: "2026-10-04", desc: "Beli beras & sembako", cat: "belanja", amount: 320000 },
+    { id: "o05", date: "2026-10-05", desc: "SPP Budi Oktober", cat: "sekolah", amount: 750000 },
+    { id: "o06", date: "2026-10-05", desc: "Cicilan motor Oktober", cat: "cicilan", amount: 1150000 },
+    { id: "o07", date: "2026-10-06", desc: "Bensin Pertalite", cat: "transport", amount: 100000 },
+    { id: "o08", date: "2026-10-07", desc: "Token listrik", cat: "rumah", amount: 200000 },
+    { id: "o09", date: "2026-10-08", desc: "Jajan & makan siang", cat: "makan", amount: 135000 },
+    { id: "o10", date: "2026-10-10", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 478000 },
+    { id: "o11", date: "2026-10-11", desc: "Token listrik", cat: "rumah", amount: 150000 },
+    { id: "o12", date: "2026-10-12", desc: "Les piano Ani", cat: "sekolah", amount: 300000 },
+    { id: "o13", date: "2026-10-13", desc: "Obat & vitamin", cat: "kesehatan", amount: 175000 },
+    { id: "o14", date: "2026-10-14", desc: "Freelance desain Sari", cat: "income", amount: 1000000 },
+    { id: "o15", date: "2026-10-15", desc: "Internet IndiHome", cat: "rumah", amount: 350000 },
+    { id: "o16", date: "2026-10-17", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 521000 },
+    { id: "o17", date: "2026-10-18", desc: "Bensin & servis motor", cat: "transport", amount: 340000 },
+    { id: "o18", date: "2026-10-19", desc: "Bensin Pertalite", cat: "transport", amount: 100000 },
+    { id: "o19", date: "2026-10-20", desc: "Makan malam & jajan", cat: "makan", amount: 310000 },
+    { id: "o20", date: "2026-10-21", desc: "Bioskop akhir pekan", cat: "hiburan", amount: 180000 },
+    { id: "o21", date: "2026-10-22", desc: "Periksa gigi Ani", cat: "kesehatan", amount: 250000 },
+    { id: "o22", date: "2026-10-24", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 489000 },
+    { id: "o23", date: "2026-10-25", desc: "Nonton & langganan hiburan", cat: "hiburan", amount: 240000 },
+    { id: "o24", date: "2026-10-26", desc: "Servis AC rumah", cat: "rumah", amount: 250000 },
+    { id: "o25", date: "2026-10-27", desc: "Hadiah ulang tahun Ani", cat: "lain", amount: 90000 },
+    { id: "o26", date: "2026-10-28", desc: "Belanja mingguan Super Indo", cat: "belanja", amount: 455000 },
+    { id: "o27", date: "2026-10-29", desc: "Bensin Pertalite", cat: "transport", amount: 100000 },
+    { id: "o28", date: "2026-10-30", desc: "Keperluan lain-lain", cat: "lain", amount: 185000 },
   ],
 };
