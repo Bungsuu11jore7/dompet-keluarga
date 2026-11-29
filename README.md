@@ -10,13 +10,13 @@ Entri untuk kompetisi [Make the best household budget site](https://make.fun/bou
 
 ## Yang ada di dalamnya
 
-- **Dashboard** — ringkasan bulan berjalan: pemasukan, pengeluaran, sisa, tingkat tabungan; donat pengeluaran per kategori; progres anggaran; tren 6 bulan; tagihan jatuh tempo; transaksi terbaru.
-- **Transaksi** — tabel lengkap dengan cari, filter kategori/jenis, dan urutan; tambah, ubah, dan hapus transaksi.
-- **Anggaran** — anggaran bulanan per kategori (9 kategori) dengan progres dan ubah anggaran langsung di halaman.
-- **Laporan** — perbandingan bulan ini vs bulan lalu, pengeluaran harian kumulatif, rincian per kategori, 5 pengeluaran terbesar, dan unduh laporan CSV.
-- **Tujuan & Tabungan** — 4 tujuan (Dana Darurat, DP Rumah, Pendidikan Anak, Liburan Keluarga) dengan progres, tambah dana, dan buat tujuan baru.
-- **Kalkulator 50/30/20** — geser pembagian kebutuhan/keinginan/tabungan dan bandingkan dengan kondisi nyata bulan ini.
-- **Ganti bulan** — Oktober dan November 2026, semua angka ikut berubah.
+- **Dashboard** — ringkasan bulan berjalan: pemasukan, pengeluaran, sisa, tingkat tabungan, masing-masing dengan selisih vs bulan lalu; donat pengeluaran per kategori; **wawasan otomatis** (kategori terbesar, kategori hampir habis, tingkat tabungan, tren bulanan, cakupan dana darurat); progres anggaran 9 kategori; preview tujuan tabungan; tagihan jatuh tempo; transaksi terbaru.
+- **Transaksi** — 70 transaksi (42 November + 28 Oktober) dengan cari, filter kategori/jenis, dan urutan; tambah, ubah, dan hapus transaksi.
+- **Anggaran** — anggaran bulanan per kategori (9 kategori) dalam baris kompak yang muat satu layar, dengan progres, sisa, dan ubah anggaran langsung di halaman; ringkasan 50/30/20 bulan berjalan.
+- **Laporan** — perbandingan bulan ini vs bulan lalu (dengan selisih dan penilaian), grafik garis pengeluaran harian kumulatif, bar horizontal bagian tiap kategori, rincian per minggu, 5 pengeluaran terbesar, dan unduh laporan CSV.
+- **Tujuan & Tabungan** — 4 tujuan (Dana Darurat, DP Rumah, Pendidikan Anak, Liburan Keluarga) dengan progres, tambah dana, buat tujuan baru, dan **proyeksi selesai** dari sisa bulanan rata-rata.
+- **Kalkulator 50/30/20** — geser pembagian kebutuhan/keinginan/tabungan dan bandingkan dengan kondisi nyata bulan ini; **perencana tabungan** (pilih tujuan + setoran/bulan → bulan tercapai, dengan peringatan bila melebihi sisa bulanan); meter dana darurat vs 6 bulan pengeluaran.
+- **Ganti bulan** — Oktober dan November 2026, semua angka ikut berubah. Angka tren dan laporan konsisten dengan transaksi (pengeluaran Oktober Rp 8.120.000 = jumlah transaksi Oktober).
 
 ## Menjalankan
 
@@ -35,8 +35,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ## Struktur
 
-- `app/` — situs: `index.html`, `style.css`, `data.js` (data contoh), `app.js` (logika + grafik SVG)
-- `screenshots/` — 4 render asli situs (3 desktop 1280×800, 1 HP 390×844)
+- `app/` — situs: `index.html`, `style.css`, `data.js` (data contoh: 70 transaksi), `charts.js` (grafik SVG murni: donat, bar 6 bulan, garis harian, bar kategori), `views.js` (6 halaman + wawasan + perencana), `app.js` (state, router, modal)
+- `screenshots/` — 4 render asli situs: dashboard 1280×1000, laporan 1280×1150, kalkulator 1280×1050, dashboard HP 390×844
 - `shots.json` — tampilan yang diambil tiap screenshot
 - `vendor/makefun-frontend.ts` — copy kit make.fun, tanpa diubah
 - `main.ts` — program entri; `serve.ts` — server statis lokal

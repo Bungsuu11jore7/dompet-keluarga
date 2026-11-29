@@ -1,16 +1,14 @@
-// DompetKeluarga — program entri (Node 22, standard library only).
+// DompetKeluarga v2 — program entri (Node 22, standard library saja).
 //
-// Menyerahkan situs di app/ beserta screenshot-nya: menyalin app/ dan
-// screenshots/ dari samping file ini ke direktori output, lalu menulis
-// /output/dossier.json — ringkasan yang dibaca juri (screenshot, file
-// dan byte saat pertama dimuat, dan sumber) — dengan library make.fun
-// yang di-vendor. vendor/makefun-frontend.ts dibiarkan apa adanya:
-// scorer mengharuskan dossier.json sama persis byte demi byte dengan
-// yang ditulis copy library-nya sendiri.
+// Menyalin app/ dan screenshots/ dari samping file ini ke direktori output,
+// lalu menulis /output/dossier.json — ringkasan yang dibaca juri (screenshot,
+// file dan byte saat pertama dimuat, dan sumber) — memakai library make.fun
+// yang di-vendor. vendor/makefun-frontend.ts tidak diubah: scorer mengharuskan
+// dossier.json sama persis byte demi byte dengan yang ditulis copy library-nya.
 //
-// Output default-nya path absolut /output; kalau tidak bisa ditulis
-// (mis. direktori kerja read-only), jatuh ke direktori temporer.
-// Di luar container grader, MAKEFUN_OUTPUT_DIR menggantikan /output:
+// Output default path absolut /output; kalau tidak bisa ditulis (misalnya
+// direktori kerja read-only), jatuh ke direktori temporer. Di luar container
+// grader, MAKEFUN_OUTPUT_DIR menggantikan /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -40,11 +38,11 @@ if (existsSync(join(here, "screenshots"))) {
 }
 
 // Batas yang sama dengan gate scorer (reference/gate.json): hanya
-// text_max_bytes yang membentuk byte; sisanya menolak entri yang
-// scorer akan tolak (lebih dari 4 screenshot atau satu di atas 256 KiB;
-// lebih dari 993 file dan direktori di app/ atau 16 MiB file app/:
-// app/ dihitung di samping batas 1000 entri /output sendiri, berikut
-// screenshots/ dan dossier.json-nya).
+// text_max_bytes yang membentuk byte; sisanya menolak entri yang scorer
+// akan tolak (lebih dari 4 screenshot atau satu di atas 256 KiB; lebih
+// dari 993 file dan direktori di app/ atau 16 MiB file app/: app/ dihitung
+// di samping batas 1000 entri /output sendiri, berikut screenshots/ dan
+// dossier.json-nya).
 writeFileSync(
   join(out, "dossier.json"),
   buildDossier(out, {

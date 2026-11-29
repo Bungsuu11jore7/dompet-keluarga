@@ -1,7 +1,9 @@
-// A tiny static server for app/ (Node 22, standard library only), so the site can be run locally without a
-// build step: `node serve.ts` serves app/ on http://localhost:8080 (`--port <n>` for another port). It sends the MIME
-// types a browser needs, refuses any path outside app/, and otherwise does nothing clever: this is a development
-// convenience, not a web server for the internet.
+// Server statis kecil untuk app/ (Node 22, standard library saja), supaya
+// situs bisa dijalankan lokal tanpa build step: `node serve.ts` menyajikan
+// app/ di http://localhost:8080 (`--port <n>` untuk port lain). Server ini
+// mengirim MIME type yang dibutuhkan peramban, menolak path di luar app/,
+// dan tidak melakukan hal lain — ini alat bantu pengembangan, bukan server
+// untuk internet.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
